@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fff9ef;
+  --color-ivory-deep: #f6ecda;
+  --color-royal: #54205b;
+  --color-royal-dark: #3a1440;
+  --color-royal-soft: #6f3378;
+  --color-gold: #c99a35;
+  --color-gold-light: #e2be69;
+  --color-gold-dark: #9e741f;
+  --color-lavender: #eadcf0;
+  --color-lavender-deep: #cbb0d8;
+  --color-ink: #35233a;
+  --color-ink-muted: #5c4663;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff9ef;
+    color: #35233a;
+    font-family: var(--font-serif);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fff9ef;
+    color: #35233a;
+    overflow-x: clip;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #c99a35;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle warm handmade cotton-paper backdrop */
+.paper-texture {
+  background-color: #fff9ef;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(234, 220, 240, 0.35), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 90%, rgba(201, 154, 53, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 50%, rgba(255, 252, 245, 0.9), transparent 80%);
+}
+
+/* Soft 4-edge feathered blend so Bir Singh's studio portrait melts seamlessly into #FFF9EF */
+.portrait-blend-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Soft fade mask so panoramic watercolor floral art blends gently along its top edge */
+.floral-top-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+}
+
+/* Subtle shimmer hairline for antique gold accents */
+.gold-foil-text {
+  background: linear-gradient(125deg, #9e741f 0%, #c99a35 35%, #e8cb7e 52%, #c99a35 72%, #8e6618 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic gold button surface */
+.gold-button {
+  background: linear-gradient(135deg, #b88725 0%, #d4a843 50%, #b58423 100%);
+  color: #241028;
+  box-shadow: 0 8px 24px -8px rgba(84, 32, 91, 0.35), inset 0 1px 0 rgba(255, 248, 224, 0.55);
+}
+
+.gold-button:hover {
+  background: linear-gradient(135deg, #c79630 0%, #e0b653 50%, #c2912b 100%);
+}
+
+/* Royal purple textured card face */
+.royal-card-surface {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(133, 68, 145, 0.38), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(201, 154, 53, 0.16), transparent 50%),
+    linear-gradient(155deg, #5c2464 0%, #481a4f 52%, #3a1440 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-reduced-static {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Subtle pulsing halo on the wax seal (compositor-only opacity/transform) */
+@keyframes sealGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+.seal-glow-ring {
+  animation: sealGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.envelope-float {
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-glow-ring,
+  .envelope-float {
+    animation: none;
+  }
+}
